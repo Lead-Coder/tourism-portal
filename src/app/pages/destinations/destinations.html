@@ -1,0 +1,118 @@
+<div class="destinations-page">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Explore Dream Destinations</h1>
+      <p class="hero-subtitle">Discover the world's most captivating places</p>
+    </div>
+  </section>
+
+  <!-- Search & Filter Section -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-wrapper">
+        <input 
+          type="text" 
+          class="search-input"
+          [(ngModel)]="searchTerm"
+          placeholder="Search destinations, countries, or experiences..."
+        />
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+      </div>
+
+      <div class="tags-container">
+        <button 
+          class="tag-btn" 
+          [class.active]="selectedTag === null"
+          (click)="setTag(null)">
+          All
+        </button>
+        <button 
+          *ngFor="let tag of tags" 
+          class="tag-btn"
+          [class.active]="selectedTag === tag"
+          (click)="setTag(tag)">
+          {{ tag }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations Grid -->
+  <section class="destinations-section">
+    <div class="container">
+      <div *ngIf="filteredDestinations.length > 0" class="destinations-grid">
+        <div 
+          *ngFor="let dest of filteredDestinations" 
+          class="destination-card"
+          [routerLink]="['/destination', dest.id]">
+          <div class="card-image">
+            <img [src]="dest.image" [alt]="dest.name" />
+            <div class="card-overlay">
+              <span class="view-details">View Details →</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-header">
+              <h3 class="destination-name">{{ dest.name }}</h3>
+              <div class="rating" *ngIf="dest.rating">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbf24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span>{{ formatRating(dest.rating) }}</span>
+              </div>
+            </div>
+            <p class="destination-country">{{ dest.country }}</p>
+            <p class="destination-description">{{ dest.description }}</p>
+            <div class="card-tags" *ngIf="dest.tags && dest.tags.length > 0">
+              <span *ngFor="let tag of dest.tags" class="tag">{{ tag }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- No Results State -->
+      <div *ngIf="filteredDestinations.length === 0" class="no-results">
+        <svg class="no-results-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 8v4"></path>
+          <path d="M12 16h.01"></path>
+        </svg>
+        <h3 class="no-results-title">No destinations found</h3>
+        <p class="no-results-text">Try adjusting your filters or search terms</p>
+        
+        <div class="top-picks-section">
+          <h4 class="top-picks-title">Top Picks for You</h4>
+          <div class="top-picks-grid">
+            <div 
+              *ngFor="let dest of topPicks" 
+              class="destination-card small"
+              [routerLink]="['/destination', dest.id]">
+              <div class="card-image">
+                <img [src]="dest.image" [alt]="dest.name" />
+              </div>
+              <div class="card-content">
+                <h3 class="destination-name">{{ dest.name }}</h3>
+                <p class="destination-country">{{ dest.country }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to Start Your Journey?</h2>
+        <p class="cta-subtitle">Let us help you plan your perfect adventure</p>
+        <button class="cta-btn" routerLink="/contact">Get in Touch</button>
+      </div>
+    </div>
+  </section>
+</div>

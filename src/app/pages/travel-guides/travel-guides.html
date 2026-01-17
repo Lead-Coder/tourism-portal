@@ -1,0 +1,75 @@
+<section class="guides-hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Travel Guides & Tips</h1>
+      <p>Expert advice, insider knowledge, and practical tips to make your journey unforgettable.</p>
+      <div class="search-bar">
+        <input type="search" placeholder="Search guides, destinations, tips..." 
+               (input)="searchTerm = $any($event.target).value" />
+        <button class="btn-primary">Search</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=1000&auto=format&fit=crop&crop=entropy" alt="travel guides" />
+    </div>
+  </div>
+</section>
+
+<section class="featured-section container">
+  <h2>Featured Guides</h2>
+  <div class="featured-grid">
+    <div class="featured-card" *ngFor="let guide of featuredGuides">
+      <div class="featured-image">
+        <img [src]="guide.image" [alt]="guide.title" loading="lazy" />
+        <span class="badge">{{ guide.category | titlecase }}</span>
+      </div>
+      <div class="featured-body">
+        <h3>{{ guide.title }}</h3>
+        <p class="muted">{{ guide.excerpt || guide.description }}</p>
+        <div class="meta">
+          <span class="author">By {{ guide.author }}</span>
+          <span class="readtime">{{ guide.readTime }}</span>
+        </div>
+        <a [routerLink]="['/guides', guide.id]" class="btn-read">Read Guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guides-section container">
+  <div class="section-header">
+    <h2>Explore All Guides</h2>
+    <div class="category-filter">
+      <button class="filter-tag" [class.active]="!selectedCategory" (click)="setCategory(null)">All</button>
+      <button class="filter-tag" *ngFor="let cat of categories" 
+              [class.active]="selectedCategory === cat" 
+              (click)="setCategory(cat)">
+        {{ cat | titlecase }}
+      </button>
+    </div>
+  </div>
+
+  <div class="guides-grid">
+    <div class="guide-card" *ngFor="let guide of filteredGuides">
+      <div class="guide-image">
+        <img [src]="guide.image" [alt]="guide.title" loading="lazy" />
+      </div>
+      <div class="guide-body">
+        <span class="category-tag">{{ guide.category | titlecase }}</span>
+        <h3>{{ guide.title }}</h3>
+        <p class="desc">{{ guide.description }}</p>
+        <div class="guide-meta">
+          <div class="meta-left">
+            <span class="author">{{ guide.author }}</span>
+            <span class="date">{{ guide.date }}</span>
+          </div>
+          <span class="read-time">{{ guide.readTime }} read</span>
+        </div>
+        <a [routerLink]="['/guides', guide.id]" class="read-link">Read More →</a>
+      </div>
+    </div>
+  </div>
+
+  <p class="no-results" *ngIf="filteredGuides.length === 0">No guides match your search. Try adjusting your filters.</p>
+</section>
+

@@ -1,0 +1,81 @@
+<section class="blog-hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Travel Stories & Insights</h1>
+      <p>Expert tips, inspiring stories, and practical advice from travelers around the world.</p>
+      <div class="search-bar">
+        <input type="search" placeholder="Search articles, tips, destinations..." 
+               (input)="searchTerm = $any($event.target).value" />
+        <button class="search">Search</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1000&auto=format&fit=crop&crop=entropy" alt="blog" />
+    </div>
+  </div>
+</section>
+
+<section class="featured-section container">
+  <h2>Featured Stories</h2>
+  <div class="featured-grid">
+    <div class="featured-post" *ngFor="let post of featuredPosts">
+      <div class="featured-image">
+        <img [src]="post.image" [alt]="post.title" loading="lazy" />
+        <span class="category-badge">{{ post.category | titlecase }}</span>
+      </div>
+      <div class="featured-body">
+        <h3>{{ post.title }}</h3>
+        <p class="excerpt">{{ post.description }}</p>
+        <div class="post-meta">
+          <span class="author">{{ post.author }}</span>
+          <span class="divider">•</span>
+          <span class="date">{{ post.date }}</span>
+          <span class="divider">•</span>
+          <span class="readtime">{{ post.readTime }}</span>
+        </div>
+        <a [routerLink]="['/blog', post.id]" class="read-btn">Read Story</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blog-section container">
+  <div class="section-header">
+    <h2>All Articles</h2>
+    <div class="category-filter">
+      <button class="filter-btn" [class.active]="!selectedCategory" (click)="setCategory(null)">All</button>
+      <button class="filter-btn" *ngFor="let cat of categories" 
+              [class.active]="selectedCategory === cat" 
+              (click)="setCategory(cat)">
+        {{ cat | titlecase }}
+      </button>
+    </div>
+  </div>
+
+  <div class="posts-grid">
+    <article class="post-card" *ngFor="let post of filteredPosts">
+      <div class="post-image">
+        <img [src]="post.image" [alt]="post.title" loading="lazy" />
+        <span class="post-category">{{ post.category | titlecase }}</span>
+      </div>
+      <div class="post-body">
+        <h3>{{ post.title }}</h3>
+        <p class="post-desc">{{ post.description }}</p>
+        <div class="tags" *ngIf="post.tags">
+          <span class="tag" *ngFor="let tag of post.tags">{{ tag }}</span>
+        </div>
+        <div class="post-footer">
+          <div class="meta-info">
+            <span class="by-author">By {{ post.author }}</span>
+            <span class="publish-date">{{ post.date }}</span>
+          </div>
+          <span class="reading-time">{{ post.readTime }} read</span>
+        </div>
+        <a [routerLink]="['/blog', post.id]" class="read-more">Read Article →</a>
+      </div>
+    </article>
+  </div>
+
+  <p class="no-posts" *ngIf="filteredPosts.length === 0">No articles match your search. Try a different filter or keyword.</p>
+</section>
+

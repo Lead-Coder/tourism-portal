@@ -1,0 +1,173 @@
+<div class="destination-detail-page" *ngIf="destination">
+  <section class="detail-hero">
+    <div class="hero-image">
+      <img [src]="destination.image" [alt]="destination.name" />
+      <div class="hero-overlay">
+        <div class="container">
+          <button class="back-btn" routerLink="/destinations">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Back to Destinations
+          </button>
+          <div class="hero-content">
+            <h1 class="destination-title">{{ destination.name }}</h1>
+            <div class="destination-meta">
+              <span class="country">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                {{ destination.country }}
+              </span>
+              <span class="rating" *ngIf="destination.rating">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                {{ destination.rating }} / 5.0
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview Section -->
+  <section class="overview-section">
+    <div class="container">
+      <div class="overview-grid">
+        <div class="overview-content">
+          <h2 class="section-title">Overview</h2>
+          <p class="description">{{ destination.description }}</p>
+          <p class="long-description">{{ destination.longDescription }}</p>
+          
+          <div class="tags-wrapper" *ngIf="destination.tags && destination.tags.length > 0">
+            <h3 class="tags-title">Experience Type</h3>
+            <div class="tags-list">
+              <span *ngFor="let tag of destination.tags" class="tag">{{ tag }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-cards">
+          <div class="info-card">
+            <div class="info-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <div class="info-content">
+              <h4>Best Time to Visit</h4>
+              <p>{{ destination.bestTime || 'Year-round' }}</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="info-content">
+              <h4>Language</h4>
+              <p>{{ destination.language || 'English spoken' }}</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v20M2 12h20"/>
+              </svg>
+            </div>
+            <div class="info-content">
+              <h4>Currency</h4>
+              <p>{{ destination.currency || 'USD accepted' }}</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div class="info-content">
+              <h4>Safety Rating</h4>
+              <p>{{ destination.safety || 'Very Safe' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights Section -->
+  <section class="highlights-section">
+    <div class="container">
+      <h2 class="section-title">Top Attractions</h2>
+      <div class="highlights-grid">
+        <div *ngFor="let highlight of destination.highlights" class="highlight-card">
+          <div class="highlight-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div class="highlight-content">
+            <h3>{{ highlight.title }}</h3>
+            <p>{{ highlight.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery-section">
+    <div class="container">
+      <h2 class="section-title">Gallery</h2>
+      <div class="gallery-grid">
+        <div *ngFor="let img of destination.gallery" class="gallery-item">
+          <img [src]="img" [alt]="destination.name" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activities Section -->
+  <section class="activities-section">
+    <div class="container">
+      <h2 class="section-title">Things to Do</h2>
+      <div class="activities-grid">
+        <div *ngFor="let activity of destination.activities" class="activity-card">
+          <div class="activity-number">{{ activity.number }}</div>
+          <h3 class="activity-title">{{ activity.title }}</h3>
+          <p class="activity-description">{{ activity.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to Visit {{ destination.name }}?</h2>
+        <p class="cta-subtitle">Let us help you plan your perfect trip</p>
+        <div class="cta-buttons">
+          <button class="cta-btn primary" routerLink="/contact">Book Now</button>
+          <button class="cta-btn secondary" routerLink="/destinations">Explore More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div *ngIf="!destination" class="loading-state">
+  <div class="spinner"></div>
+  <p>Loading destination...</p>
+</div>
